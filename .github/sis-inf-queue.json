@@ -1,7 +1,7 @@
 {
-  "repository": "ChuspaNumeric",
-  "pr": 2051,
-  "sha": "62a4b4f452319d151418d305943041b450adaa20",
+  "repository": "ChuspaCalc",
+  "pr": 2601,
+  "sha": "580bf9a9d16c0c4d55186ee61a0b2269f40081f8",
   "operation": "comment",
-  "comment": "En README.md, secciones 2.1 y 2.5, linearInterpolation y polyEval devuelven un objeto uniforme, no un número directo: mostrar el acceso a .resultado. En 2.3 incluir la firma concreta lagrangeBaricentrica({ nodos, valores, x }). En el ejemplo 1 recalcular la tabla: los coeficientes de Newton son [22, 3.5, 0.25, 0.041666666666666664] y el valor en x=3.5 es 31.4140625. Verificar ambos ejemplos ejecutando dev, actualizar resultados y capturas si corresponde, e incluir comandos reproducibles. Corregir en este mismo PR."
+  "comment": "Corregir en src/chuspacalc/modulos/geometria/herramienta_figuras_compuestas.py: línea 122, mypy detecta asignación incompatible de object a Sequence[Mapping[str, Any]]. Ajustar el tipado y validar la entrada normalizada antes de pasarla al cálculo. Aplicar Black al mismo archivo y ejecutar nuevamente mypy y las pruebas. Los otros ocho archivos señalados por Black están fuera del alcance de este PR; no modificarlos. Mantener las correcciones en este mismo PR."
 }
