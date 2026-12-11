@@ -1,6 +1,7 @@
 {
   "repository": "ChuspaDB",
-  "pr": 1689,
-  "sha": "92c969ece706201937bec6a05deae658d134e236",
-  "operation": "merge"
+  "pr": 1688,
+  "sha": "58e16b02fb80d9f7bc34390d01bf7ee3a85ac3dc",
+  "operation": "comment",
+  "comment": "Actualiza las referencias al historial volátil: la persistencia ya fue integrada en dev mediante el PR #1691. Corrige también el marcado de negritas y listas numeradas."
 }
