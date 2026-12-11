@@ -1,7 +1,6 @@
 {
   "repository": "ChuspaDB",
-  "pr": 1708,
-  "sha": "2f1aa2c208972ce144b87d8397364deaa276bc28",
-  "operation": "comment",
-  "comment": "Incluye un caso explícito de visualización de tablas en el árbol, con el resultado esperado del issue #1564, aunque actualmente falle. Aclara el orden de ejecución de DB-SMK-09."
+  "pr": 1714,
+  "sha": "b6b30b09227f19c483d9aa88ac12e8e3d209c4d5",
+  "operation": "merge"
 }
