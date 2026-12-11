@@ -1,7 +1,7 @@
 {
   "repository": "ChuspaNumeric",
-  "pr": 2069,
-  "sha": "d32ae8ce6f7a0ad13c66ff206d74c426f5017c26",
+  "pr": 2068,
+  "sha": "0762c26c9cab2bd8d96c87e61a9c0aaa79cc62dc",
   "operation": "comment",
-  "comment": "El plan cumple la estructura y cobertura solicitadas. El merge queda pendiente: CI JavaScript falla en la verificación de sincronización de package-lock.json (run 48767447418). Como este PR solo modifica documentación, verificar el fallo en dev con los mantenedores antes de modificar archivos fuera del alcance. Revalidar CI una vez resuelto."
+  "comment": "CI bloqueado: `tests/performance/benchmark_metodos_k6_o_node.mjs`, líneas 264–340, presenta 17 errores `no-undef` (`console` y `process`, este último en 335). El PR solo agrega documentación; coordinar con los mantenedores la corrección en dev, actualizar la rama y revalidar CI. No modificar archivos ajenos al issue. Plazo de 48 horas para atender la observación y comunicar el estado del bloqueo."
 }
