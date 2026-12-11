@@ -1,7 +1,7 @@
 {
   "repository": "ChuspaDB",
-  "pr": 1687,
-  "sha": "aaa6b897fb41595c52edb191fb3045777c011e99",
+  "pr": 1708,
+  "sha": "2f1aa2c208972ce144b87d8397364deaa276bc28",
   "operation": "comment",
-  "comment": "Corrige las negritas y listas numeradas que todavía tienen caracteres de escape en el Markdown."
+  "comment": "Incluye un caso explícito de visualización de tablas en el árbol, con el resultado esperado del issue #1564, aunque actualmente falle. Aclara el orden de ejecución de DB-SMK-09."
 }
