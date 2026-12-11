@@ -1,7 +1,7 @@
 {
   "repository": "ChuspaCalc",
-  "pr": 2601,
-  "sha": "580bf9a9d16c0c4d55186ee61a0b2269f40081f8",
+  "pr": 2600,
+  "sha": "b709f7c98950188bfb7bdc52dcbfcecd33b06630",
   "operation": "comment",
-  "comment": "Corregir en src/chuspacalc/modulos/geometria/herramienta_figuras_compuestas.py: línea 122, mypy detecta asignación incompatible de object a Sequence[Mapping[str, Any]]. Ajustar el tipado y validar la entrada normalizada antes de pasarla al cálculo. Aplicar Black al mismo archivo y ejecutar nuevamente mypy y las pruebas. Los otros ocho archivos señalados por Black están fuera del alcance de este PR; no modificarlos. Mantener las correcciones en este mismo PR."
+  "comment": "La corrección del cero negativo y sus pruebas cumplen el alcance de #2572. Pytest, mypy, changelog y seguridad pasan. Black falla en ocho archivos ajenos al PR (run 48767425203). Coordinar la corrección en dev con los mantenedores y revalidar CI; no modificar archivos fuera del issue. Merge pendiente por ese bloqueo."
 }
