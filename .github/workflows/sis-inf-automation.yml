@@ -41,6 +41,7 @@ jobs:
         run: |
           data=$(GH_TOKEN="$QUEUE_TOKEN" gh api "repos/$GITHUB_REPOSITORY/contents/.github/sis-inf-queue.json?ref=$GITHUB_SHA" --jq .content | base64 -d)
           python -c 'import json,sys,os; d=json.load(sys.stdin); f=open(os.environ["GITHUB_ENV"],"a"); keys={"TARGET":"repository","PR":"pr","SHA":"sha","OP":"operation"}; [(f.write(k+"="+str(d[v])+"\n")) for k,v in keys.items() if "\n" not in str(d[v]) and "\r" not in str(d[v])]' <<< "$data"
+          printf "%s" "$data" | jq -r '.comment // ""' > "$RUNNER_TEMP/sis-inf-review.txt"
       - name: Validate and execute
         shell: bash
         run: |
@@ -55,6 +56,7 @@ jobs:
           case "$OP" in
             verify) gh api "repos/sis-inf/$TARGET" --jq .permissions ;;
             comment)
+              if [[ "$GITHUB_EVENT_NAME" == push ]]; then REVIEW="$(cat "$RUNNER_TEMP/sis-inf-review.txt")"; fi
               test -n "$REVIEW"
               gh api "repos/sis-inf/$TARGET/issues/$PR/comments" -f body="$REVIEW" --jq .html_url ;;
             merge)
