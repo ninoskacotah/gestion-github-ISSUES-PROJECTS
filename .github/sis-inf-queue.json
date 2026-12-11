@@ -1,7 +1,6 @@
 {
-  "repository": "ChuspaNumeric",
-  "pr": 2049,
-  "sha": "ab9cbcc4536aeba97d3c29d2ed3be11327519326",
-  "operation": "comment",
-  "comment": "La cobertura de categorías se amplió correctamente. En tests/casos/funcionales/manual-contrato-y-errores.md, casos NUM-CTR-14 a 20, falta el campo Tipo (Válido, Borde o Inválido), obligatorio en #1854. Unificar también los campos Escenario, Datos de entrada y Pasos de ejecución con los casos anteriores. En NUM-CTR-19 distinguir el resultado esperado del contrato y el comportamiento observado de Horner, indicando cómo registrar la desviación. Mantener las correcciones en este mismo PR y verificar CI."
+  "repository": "ChuspaCalc",
+  "pr": 2600,
+  "sha": "b709f7c98950188bfb7bdc52dcbfcecd33b06630",
+  "operation": "merge"
 }
