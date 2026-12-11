@@ -1,6 +1,9 @@
 {
-  "repository": "ChuspaDB",
-  "pr": 1714,
-  "sha": "b6b30b09227f19c483d9aa88ac12e8e3d209c4d5",
-  "operation": "merge"
+  "repository": "ChuspaCalc",
+  "pr": 2546,
+  "sha": "29a5fc1204c14a4ac22568d34e5ac1de3a100c63",
+  "operation": "unassign",
+  "issue": 2397,
+  "assignee": "crisleydi",
+  "comment_id": 7538025653
 }
