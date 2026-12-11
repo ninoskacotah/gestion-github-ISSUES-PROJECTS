@@ -1,9 +1,7 @@
 {
-  "repository": "ChuspaCalc",
-  "pr": 2546,
-  "sha": "29a5fc1204c14a4ac22568d34e5ac1de3a100c63",
-  "operation": "unassign",
-  "issue": 2397,
-  "assignee": "crisleydi",
-  "comment_id": 7538025653
+  "repository": "ChuspaNumeric",
+  "pr": 2069,
+  "sha": "d32ae8ce6f7a0ad13c66ff206d74c426f5017c26",
+  "operation": "comment",
+  "comment": "El plan cumple la estructura y cobertura solicitadas. El merge queda pendiente: CI JavaScript falla en la verificación de sincronización de package-lock.json (run 48767447418). Como este PR solo modifica documentación, verificar el fallo en dev con los mantenedores antes de modificar archivos fuera del alcance. Revalidar CI una vez resuelto."
 }
