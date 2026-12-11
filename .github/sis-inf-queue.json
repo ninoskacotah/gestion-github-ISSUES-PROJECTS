@@ -1,7 +1,7 @@
 {
   "repository": "ChuspaDB",
-  "pr": 1688,
-  "sha": "58e16b02fb80d9f7bc34390d01bf7ee3a85ac3dc",
+  "pr": 1687,
+  "sha": "aaa6b897fb41595c52edb191fb3045777c011e99",
   "operation": "comment",
-  "comment": "Actualiza las referencias al historial volátil: la persistencia ya fue integrada en dev mediante el PR #1691. Corrige también el marcado de negritas y listas numeradas."
+  "comment": "Corrige las negritas y listas numeradas que todavía tienen caracteres de escape en el Markdown."
 }
