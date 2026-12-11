@@ -2,5 +2,6 @@
   "repository": "ChuspaCalc",
   "pr": 2541,
   "sha": "8a4d7ef75f9bde7a3defd76911fdec38c3780baf",
-  "operation": "merge"
+  "operation": "merge",
+  "retry": 1
 }
