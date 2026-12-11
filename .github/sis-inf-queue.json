@@ -1,7 +1,7 @@
 {
-  "repository": "ChuspaCalc",
-  "pr": 2587,
-  "sha": "93c96e6fcbc47020c2dd87f5421d14549bd1c51f",
+  "repository": "ChuspaPulse",
+  "pr": 2120,
+  "sha": "8b673e2bb5427d842dd9067c3bf489661da4ce42",
   "operation": "comment",
-  "comment": "Revisión del issue #2398: en la sección 1 del README, las referencias a resistencias en serie/paralelo y caída de tensión indican 2.5 y 2.6; deben indicar 2.6 y 2.7 respectivamente. Corregir las referencias dentro de 48 horas desde esta notificación. La revisión de las capturas y del comportamiento documentado continúa; el fallo de Black no se atribuye al estudiante sin evidencia."
+  "comment": "Revisión del issue #1979: el PR apunta a main, pero el issue exige dev. El diff contra main incluye archivos ajenos al capítulo, por ejemplo .devcontainer/devcontainer.json y .github/workflows/ci.yml. Cambiar la rama destino a dev y comprobar que el diff quede limitado a docs/usuario/07-consulta-de-historial-y-sqlite/. No eliminar cambios de otros autores. Plazo de 48 horas desde esta notificación."
 }
