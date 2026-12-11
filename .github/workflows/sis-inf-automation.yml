@@ -1,0 +1,56 @@
+name: SIS-INF review execution
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Target repository name
+        required: true
+      pr:
+        description: Pull request number
+        required: true
+      sha:
+        description: Reviewed head SHA
+        required: true
+      operation:
+        type: choice
+        options: [verify, comment, merge]
+        default: verify
+      comment:
+        description: Review text for comment operation
+        required: false
+permissions:
+  contents: read
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.SIS_INF_TOKEN }}
+      TARGET: ${{ inputs.repository }}
+      PR: ${{ inputs.pr }}
+      SHA: ${{ inputs.sha }}
+      OP: ${{ inputs.operation }}
+      REVIEW: ${{ inputs.comment }}
+    steps:
+      - name: Validate and execute
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$TARGET" in ChuspaCalc|ChuspaNumeric|ChuspaDB|ChuspaPulse|ChuspaSocial|sis-inf|ChuspaOlimpiada|proyecto-base) ;; *) exit 1;; esac
+          [[ "$PR" =~ ^[0-9]+$ && "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(gh api user --jq .login)" = ninoskacotah
+          endpoint="repos/sis-inf/$TARGET/pulls/$PR"
+          data="$(gh api "$endpoint")"
+          test "$(jq -r .head.sha <<< "$data")" = "$SHA"
+          test "$(jq -r .state <<< "$data")" = open
+          case "$OP" in
+            verify) gh api "repos/sis-inf/$TARGET" --jq .permissions ;;
+            comment)
+              test -n "$REVIEW"
+              gh api "repos/sis-inf/$TARGET/issues/$PR/comments" -f body="$REVIEW" --jq .html_url ;;
+            merge)
+              test "$(jq -r .draft <<< "$data")" = false
+              test "$(jq -r .mergeable <<< "$data")" = true
+              test "$(jq -r .base.ref <<< "$data")" = dev
+              gh api -X PUT "$endpoint/merge" -f sha="$SHA" --jq '{merged,message}'
+              test "$(gh api "$endpoint" --jq .merged)" = true ;;
+          esac
