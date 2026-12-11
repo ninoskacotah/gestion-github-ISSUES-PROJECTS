@@ -1,7 +1,6 @@
 {
-  "repository": "ChuspaCalc",
-  "pr": 2541,
-  "sha": "8a4d7ef75f9bde7a3defd76911fdec38c3780baf",
-  "operation": "merge",
-  "retry": 1
+  "repository": "ChuspaSocial",
+  "pr": 1488,
+  "sha": "db1ff5b96701fa6f880c116fb2c52621b5efdd65",
+  "operation": "merge"
 }
