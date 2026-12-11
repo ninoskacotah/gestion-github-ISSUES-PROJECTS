@@ -1,6 +1,7 @@
 {
-  "repository": "ChuspaSocial",
-  "pr": 1488,
-  "sha": "db1ff5b96701fa6f880c116fb2c52621b5efdd65",
-  "operation": "merge"
+  "repository": "ChuspaCalc",
+  "pr": 2556,
+  "sha": "e34b7d1b2e23022f1def2bfb04bf9e2461bcccd7",
+  "operation": "comment",
+  "comment": "Corrige la generación de SHA256SUMS para excluir el propio archivo. No recomiendes omitir alertas de antivirus sin verificar el binario; la firma digital tampoco garantiza ausencia de detecciones."
 }
