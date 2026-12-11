@@ -1,7 +1,7 @@
 {
-  "repository": "ChuspaCalc",
-  "pr": 2600,
-  "sha": "b709f7c98950188bfb7bdc52dcbfcecd33b06630",
+  "repository": "ChuspaNumeric",
+  "pr": 2054,
+  "sha": "32b3241e18c0d30f26e7c21fa63a3f2ee03a67b8",
   "operation": "comment",
-  "comment": "La corrección del cero negativo y sus pruebas cumplen el alcance de #2572. Pytest, mypy, changelog y seguridad pasan. Black falla en ocho archivos ajenos al PR (run 48767425203). Coordinar la corrección en dev con los mantenedores y revalidar CI; no modificar archivos fuera del issue. Merge pendiente por ese bloqueo."
+  "comment": "Se verificaron las correcciones de firmas de la API, resultados RK4 y disponibilidad de CLI. El issue de ejecución #2053 está creado. CI JavaScript sigue bloqueado (run 48770105160): package-lock.json desincronizado en Node 22 y 17 errores no-undef de console/process en tests/performance/benchmark_metodos_k6_o_node.mjs, líneas 264–340, en Node 24. El bloqueo general está reportado en #2070. Coordinar con mantenedores y revalidar CI tras la corrección de dev; no modificar archivos fuera del issue."
 }
