@@ -1,7 +1,7 @@
 {
   "repository": "ChuspaNumeric",
-  "pr": 2052,
-  "sha": "ea9b0011b67a8c5a5e594659a666f58a50dd6d88",
+  "pr": 2051,
+  "sha": "62a4b4f452319d151418d305943041b450adaa20",
   "operation": "comment",
-  "comment": "En README.md, secciones 2.3 y 2.4, ajustar las clases de error a las exportaciones reales de src/core/errores.js en dev. Falta ErrorTamano, obligatorio en #1902; ErrorTrazo, ErrorNoConverge, ErrorDivisionPorCero, ErrorSingularidad y ErrorDimensiones no aparecen en dicho módulo. Revisar ErrorConvergencia, ErrorNoConvergencia y ErrorMatrizSingular según corresponda. En 2.1 explicar explícitamente meta.metodo y meta.tiempo_ms (milisegundos) y los tipos reales de resultado según src/core/contrato.js. Verificar los ejemplos con comandos reproducibles. Corregir en este mismo PR."
+  "comment": "En README.md, secciones 2.1 y 2.5, linearInterpolation y polyEval devuelven un objeto uniforme, no un número directo: mostrar el acceso a .resultado. En 2.3 incluir la firma concreta lagrangeBaricentrica({ nodos, valores, x }). En el ejemplo 1 recalcular la tabla: los coeficientes de Newton son [22, 3.5, 0.25, 0.041666666666666664] y el valor en x=3.5 es 31.4140625. Verificar ambos ejemplos ejecutando dev, actualizar resultados y capturas si corresponde, e incluir comandos reproducibles. Corregir en este mismo PR."
 }
