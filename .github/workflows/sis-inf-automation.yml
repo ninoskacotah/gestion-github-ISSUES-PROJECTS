@@ -65,6 +65,26 @@ jobs:
               REVIEW="$(cat "$RUNNER_TEMP/sis-inf-review.txt")"
               test -n "$REVIEW"
               gh api -X PATCH "repos/sis-inf/$TARGET/issues/comments/$cid" -f body="$REVIEW" --jq .html_url ;;
+            unassign)
+              test "$GITHUB_EVENT_NAME" = push
+              entry=$(GH_TOKEN="${{ github.token }}" gh api "repos/$GITHUB_REPOSITORY/contents/.github/sis-inf-queue.json?ref=$GITHUB_SHA" --jq .content | base64 -d)
+              issue=$(jq -r .issue <<< "$entry")
+              assignee=$(jq -r .assignee <<< "$entry")
+              cid=$(jq -r .comment_id <<< "$entry")
+              [[ "$issue" =~ ^[0-9]+$ && "$cid" =~ ^[0-9]+$ && "$assignee" =~ ^[A-Za-z0-9-]+$ ]]
+              test "$(jq -r .user.login <<< "$data")" = "$assignee"
+              jq -er --arg i "$issue" '.body | test("(?im)^Closes #" + $i + "[[:space:]]*$")' <<< "$data" >/dev/null
+              old=$(gh api "repos/sis-inf/$TARGET/issues/comments/$cid")
+              test "$(jq -r .issue_url <<< "$old")" = "https://api.github.com/repos/sis-inf/$TARGET/issues/$PR"
+              test "$(jq -r .user.login <<< "$old")" != "$assignee"
+              stamp=$(date -d "$(jq -r .created_at <<< "$old")" +%s)
+              test "$(( $(date +%s) - stamp ))" -ge 172800
+              target_issue="repos/sis-inf/$TARGET/issues/$issue"
+              current=$(gh api "$target_issue")
+              test "$(jq -r .state <<< "$current")" = open
+              jq -e --arg a "$assignee" 'any(.assignees[]; .login == $a)' <<< "$current" >/dev/null
+              gh api -X DELETE "$target_issue/assignees" -f "assignees[]=$assignee" >/dev/null
+              gh api "$target_issue" | jq -e --arg a "$assignee" 'all(.assignees[]; .login != $a)' ;;
             verify) gh api "repos/sis-inf/$TARGET" --jq .permissions ;;
             comment)
               if [[ "$GITHUB_EVENT_NAME" == push ]]; then REVIEW="$(cat "$RUNNER_TEMP/sis-inf-review.txt")"; fi
