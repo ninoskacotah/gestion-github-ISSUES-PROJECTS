@@ -1,8 +1,6 @@
 {
-  "repository": "ChuspaPulse",
-  "pr": 2120,
-  "sha": "8b673e2bb5427d842dd9067c3bf489661da4ce42",
-  "comment_id": 7607148770,
-  "comment": "Cambia la rama destino de main a dev y verifica que el PR solo incluya archivos del capítulo 07.",
-  "operation": "edit"
+  "repository": "ChuspaCalc",
+  "pr": 2545,
+  "sha": "1728775251f9c5482a99df9b7a8ad1cb6b4e634c",
+  "operation": "merge"
 }
