@@ -54,6 +54,17 @@ jobs:
           test "$(jq -r .head.sha <<< "$data")" = "$SHA"
           test "$(jq -r .state <<< "$data")" = open
           case "$OP" in
+            edit)
+              test "$GITHUB_EVENT_NAME" = push
+              entry=$(GH_TOKEN="${{ github.token }}" gh api "repos/$GITHUB_REPOSITORY/contents/.github/sis-inf-queue.json?ref=$GITHUB_SHA" --jq .content | base64 -d)
+              cid=$(jq -r .comment_id <<< "$entry")
+              [[ "$cid" =~ ^[0-9]+$ ]]
+              old=$(gh api "repos/sis-inf/$TARGET/issues/comments/$cid")
+              test "$(jq -r .user.login <<< "$old")" = ninoskacotah
+              test "$(jq -r .issue_url <<< "$old")" = "https://api.github.com/repos/sis-inf/$TARGET/issues/$PR"
+              REVIEW="$(cat "$RUNNER_TEMP/sis-inf-review.txt")"
+              test -n "$REVIEW"
+              gh api -X PATCH "repos/sis-inf/$TARGET/issues/comments/$cid" -f body="$REVIEW" --jq .html_url ;;
             verify) gh api "repos/sis-inf/$TARGET" --jq .permissions ;;
             comment)
               if [[ "$GITHUB_EVENT_NAME" == push ]]; then REVIEW="$(cat "$RUNNER_TEMP/sis-inf-review.txt")"; fi
