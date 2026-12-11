@@ -2,6 +2,7 @@
   "repository": "ChuspaNumeric",
   "pr": 2068,
   "sha": "0762c26c9cab2bd8d96c87e61a9c0aaa79cc62dc",
-  "operation": "comment",
-  "comment": "CI bloqueado: `tests/performance/benchmark_metodos_k6_o_node.mjs`, líneas 264–340, presenta 17 errores `no-undef` (`console` y `process`, este último en 335). El PR solo agrega documentación; coordinar con los mantenedores la corrección en dev, actualizar la rama y revalidar CI. No modificar archivos ajenos al issue. Plazo de 48 horas para atender la observación y comunicar el estado del bloqueo."
+  "operation": "edit",
+  "comment_id": 7624498001,
+  "comment": "CI bloqueado: `tests/performance/benchmark_metodos_k6_o_node.mjs`, líneas 264–340, presenta 17 errores `no-undef` (`console` y `process`, este último en 335). El PR solo agrega documentación; coordinar con los mantenedores la corrección en dev, actualizar la rama y revalidar CI. No modificar archivos ajenos al issue."
 }
