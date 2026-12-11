@@ -1,5 +1,8 @@
 name: SIS-INF review execution
 on:
+  push:
+    branches: [main]
+    paths: ['.github/sis-inf-queue.json']
   workflow_dispatch:
     inputs:
       repository:
@@ -31,6 +34,13 @@ jobs:
       OP: ${{ inputs.operation }}
       REVIEW: ${{ inputs.comment }}
     steps:
+      - name: Load approved queue entry
+        if: github.event_name == 'push'
+        env:
+          QUEUE_TOKEN: ${{ github.token }}
+        run: |
+          data=$(GH_TOKEN="$QUEUE_TOKEN" gh api "repos/$GITHUB_REPOSITORY/contents/.github/sis-inf-queue.json?ref=$GITHUB_SHA" --jq .content | base64 -d)
+          python -c 'import json,sys,os; d=json.load(sys.stdin); f=open(os.environ["GITHUB_ENV"],"a"); keys={"TARGET":"repository","PR":"pr","SHA":"sha","OP":"operation"}; [(f.write(k+"="+str(d[v])+"\n")) for k,v in keys.items() if "\n" not in str(d[v]) and "\r" not in str(d[v])]' <<< "$data"
       - name: Validate and execute
         shell: bash
         run: |
