@@ -1,8 +1,8 @@
 {
-  "repository": "ChuspaCalc",
-  "pr": 2587,
-  "sha": "93c96e6fcbc47020c2dd87f5421d14549bd1c51f",
-  "comment_id": 7607120396,
-  "comment": "Corrige las referencias de la sección 1 del README: resistencias en serie/paralelo (2.6) y caída de tensión (2.7).",
+  "repository": "ChuspaPulse",
+  "pr": 2120,
+  "sha": "8b673e2bb5427d842dd9067c3bf489661da4ce42",
+  "comment_id": 7607148770,
+  "comment": "Cambia la rama destino de main a dev y verifica que el PR solo incluya archivos del capítulo 07.",
   "operation": "edit"
 }
